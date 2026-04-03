@@ -16,6 +16,23 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Cron Visualizer (`artifacts/cron-visualizer`)
+- **Type**: React + Vite (frontend-only, no backend)
+- **Preview path**: `/`
+- **Description**: A web application that parses crontab input and displays a graphical timeline of scheduled executions.
+- **Key features**:
+  - Crontab parser supporting standard 5-field expressions and `@macro` shortcuts
+  - Timeline visualization with colored dots per job per execution
+  - Configurable time range (1h, 6h, 12h, 24h, 3 days, 7 days)
+  - Configurable start offset (now, +1h, +6h, +12h, +24h, +48h)
+  - Tooltips on hover showing exact execution time and command
+  - Execution count per job displayed in the legend
+- **Key files**:
+  - `src/lib/cron-parser.ts` — Cron expression parser and execution calculator
+  - `src/pages/home.tsx` — Main UI with timeline and controls
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
